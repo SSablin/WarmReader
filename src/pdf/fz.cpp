@@ -1,0 +1,72 @@
+#include "fz.h"
+
+#include <stdexcept>
+#include <utility>
+
+FzContext::FzContext()
+    : m_ctx(fz_new_context(nullptr, nullptr, FZ_STORE_DEFAULT))
+{
+    if (!m_ctx)
+        throw std::runtime_error("fz_new_context failed");
+}
+
+FzContext::~FzContext()
+{
+    if (m_ctx)
+        fz_drop_context(m_ctx);
+}
+
+FzContext::FzContext(FzContext&& other) noexcept
+    : m_ctx(std::exchange(other.m_ctx, nullptr))
+{
+}
+
+FzContext& FzContext::operator=(FzContext&& other) noexcept
+{
+    if (this != &other) {
+        if (m_ctx)
+            fz_drop_context(m_ctx);
+        m_ctx = std::exchange(other.m_ctx, nullptr);
+    }
+    return *this;
+}
+
+FzDocument::FzDocument(FzContext& context, const std::string& path)
+    : m_ctx(context.get())
+{
+    fz_try(m_ctx) {
+        m_doc = fz_open_document(m_ctx, path.c_str());
+        if (fz_needs_password(m_ctx, m_doc))
+            fz_throw(m_ctx, FZ_ERROR_GENERIC, "password protected");
+    }
+    fz_catch(m_ctx) {
+        if (m_doc) {
+            fz_drop_document(m_ctx, m_doc);
+            m_doc = nullptr;
+        }
+        throw std::runtime_error(fz_caught_message(m_ctx));
+    }
+}
+
+FzDocument::~FzDocument()
+{
+    if (m_doc)
+        fz_drop_document(m_ctx, m_doc);
+}
+
+FzDocument::FzDocument(FzDocument&& other) noexcept
+    : m_ctx(other.m_ctx)
+    , m_doc(std::exchange(other.m_doc, nullptr))
+{
+}
+
+FzDocument& FzDocument::operator=(FzDocument&& other) noexcept
+{
+    if (this != &other) {
+        if (m_doc)
+            fz_drop_document(m_ctx, m_doc);
+        m_ctx = other.m_ctx;
+        m_doc = std::exchange(other.m_doc, nullptr);
+    }
+    return *this;
+}

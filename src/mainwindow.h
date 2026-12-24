@@ -20,6 +20,9 @@ private slots:
 
 private:
     QLabel* m_pageLabel = nullptr;
+    int m_page = 0;
+
+    void renderCurrentPage();
 
     // Порядок важен: документ должен быть уничтожен раньше контекста.
     FzContext m_ctx;

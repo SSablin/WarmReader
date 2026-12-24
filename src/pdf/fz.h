@@ -44,3 +44,22 @@ private:
     fz_context* m_ctx = nullptr;
     fz_document* m_doc = nullptr;
 };
+
+class FzPixmap
+{
+public:
+    FzPixmap(FzContext& context, fz_pixmap* pix) noexcept;
+    ~FzPixmap();
+
+    FzPixmap(const FzPixmap&) = delete;
+    FzPixmap& operator=(const FzPixmap&) = delete;
+
+    FzPixmap(FzPixmap&& other) noexcept;
+    FzPixmap& operator=(FzPixmap&& other) noexcept;
+
+    fz_pixmap* get() const noexcept { return m_pix; }
+
+private:
+    fz_context* m_ctx = nullptr;
+    fz_pixmap* m_pix = nullptr;
+};

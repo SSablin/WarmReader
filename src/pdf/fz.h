@@ -4,8 +4,8 @@
 
 #include <string>
 
-// RAII-обёртки над объектами MuPDF.
-// Каждый fz_new_*/fz_open_* должен сразу попадать в один из таких типов.
+// RAII wrappers around MuPDF objects.
+// Every fz_new_*/fz_open_* result must be wrapped in one of these types immediately.
 
 class FzContext
 {

@@ -1,0 +1,68 @@
+# Russian translation for WarmReader.
+# Copyright (C) 2026 WarmReader
+# This file is distributed under the same license as the WarmReader project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: WarmReader 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: WarmReader\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Qt-Contexts: true\n"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Open a PDF…"
+msgstr "Откройте PDF…"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Open"
+msgstr "Открыть"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Main"
+msgstr "Основная"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Open PDF"
+msgstr "Открыть PDF"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "PDF files (*.pdf);;All files (*)"
+msgstr "PDF (*.pdf);;Все файлы (*)"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "%1 — WarmReader"
+msgstr "%1 — WarmReader"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Opened %1, pages: %2"
+msgstr "Открыт %1, страниц: %2"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Open Error"
+msgstr "Ошибка открытия"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Could not open %1:\n%2"
+msgstr "Не удалось открыть %1:\n%2"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Could not render page %1:\n%2"
+msgstr "Не удалось отрендерить страницу %1:\n%2"

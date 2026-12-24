@@ -1,0 +1,63 @@
+# Translation template for WarmReader.
+# Copyright (C) 2026 WarmReader
+# This file is distributed under the same license as the WarmReader project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: WarmReader 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Qt-Contexts: true\n"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Open a PDF…"
+msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Open"
+msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Main"
+msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Open PDF"
+msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "PDF files (*.pdf);;All files (*)"
+msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "%1 — WarmReader"
+msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Opened %1, pages: %2"
+msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Open Error"
+msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Could not open %1:\n%2"
+msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Could not render page %1:\n%2"
+msgstr ""

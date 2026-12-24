@@ -4,6 +4,6 @@
 
 #include "fz.h"
 
-// Рендер страницы PDF в QImage.
-// pageNum — 0-индексный, zoom — масштаб (1.0 = 72 dpi).
+// Render a PDF page to QImage.
+// pageNum is 0-based, zoom is scale (1.0 = 72 dpi).
 QImage renderPage(FzContext& context, FzDocument& document, int pageNum, float zoom);

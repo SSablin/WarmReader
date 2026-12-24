@@ -5,45 +5,54 @@
 #include <QFileInfo>
 #include <QKeySequence>
 #include <QLabel>
+#include <QLayoutItem>
 #include <QMessageBox>
+#include <QPixmap>
 #include <QScrollArea>
 #include <QStatusBar>
 #include <QToolBar>
-#include <QPixmap>
+#include <QVBoxLayout>
 
 #include "pdf/renderer.h"
 
-MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
+MainWindow::MainWindow(QWidget* parent)
+    : QMainWindow(parent)
 {
     setWindowTitle(QStringLiteral("WarmReader"));
     resize(900, 1000);
 
-    m_pageLabel = new QLabel(QStringLiteral("Откройте PDF…"), this);
-    m_pageLabel->setAlignment(Qt::AlignCenter);
+    m_pagesContainer = new QWidget(this);
+    m_pagesLayout = new QVBoxLayout(m_pagesContainer);
+    m_pagesLayout->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
+    m_pagesLayout->setSpacing(8);
 
-    auto *scrollArea = new QScrollArea(this);
-    scrollArea->setWidget(m_pageLabel);
+    auto* scrollArea = new QScrollArea(this);
+    scrollArea->setWidget(m_pagesContainer);
     scrollArea->setWidgetResizable(true);
     setCentralWidget(scrollArea);
 
-    auto *openAction = new QAction(QStringLiteral("Открыть"), this);
+    showMessage(tr("Open a PDF…"));
+
+    auto* openAction = new QAction(tr("Open"), this);
     openAction->setShortcut(QKeySequence::Open);
     connect(openAction, &QAction::triggered, this, &MainWindow::openFile);
 
-    auto *toolbar = addToolBar(QStringLiteral("Основная"));
+    auto* toolbar = addToolBar(tr("Main"));
     toolbar->addAction(openAction);
 }
 
 void MainWindow::openFile()
 {
-    const QString path = QFileDialog::getOpenFileName(this, QStringLiteral("Открыть PDF"), QString(),
-                                                      QStringLiteral("PDF (*.pdf);;Все файлы (*)"));
+    const QString path = QFileDialog::getOpenFileName(
+        this,
+        tr("Open PDF"),
+        QString(),
+        tr("PDF files (*.pdf);;All files (*)"));
 
     if (path.isEmpty())
         return;
 
-    try
-    {
+    try {
         std::optional<FzDocument> doc;
         doc.emplace(m_ctx, path.toStdString());
         const int pages = doc->pageCount();
@@ -51,33 +60,53 @@ void MainWindow::openFile()
         m_doc = std::move(doc);
 
         const QString name = QFileInfo(path).fileName();
-        setWindowTitle(QStringLiteral("%1 — WarmReader").arg(name));
-        m_page = 0;
-        renderCurrentPage();
-        statusBar()->showMessage(QStringLiteral("Opened %1, pages: %2, path: %3").arg(name).arg(pages).arg(path));
-        renderCurrentPage();
-    }
-    catch (const std::exception &e)
-    {
-        QMessageBox::warning(this, QStringLiteral("Ошибка открытия"),
-                             QStringLiteral("Не удалось открыть %1:\n%2").arg(path, QString::fromUtf8(e.what())));
+        setWindowTitle(tr("%1 — WarmReader").arg(name));
+        renderAllPages();
+        statusBar()->showMessage(tr("Opened %1, pages: %2").arg(name).arg(pages));
+    } catch (const std::exception& e) {
+        QMessageBox::warning(
+            this,
+            tr("Open Error"),
+            tr("Could not open %1:\n%2").arg(path, QString::fromUtf8(e.what())));
     }
 }
 
-void MainWindow::renderCurrentPage()
+void MainWindow::showMessage(const QString& text)
 {
-    if (!m_doc)
-        return;
+    auto* label = new QLabel(text, m_pagesContainer);
+    label->setAlignment(Qt::AlignCenter);
+    m_pagesLayout->addWidget(label);
+}
 
-    try
-    {
-        const QImage image = renderPage(m_ctx, *m_doc, m_page, 1.5f);
-        m_pageLabel->setPixmap(QPixmap::fromImage(image));
-
+void MainWindow::clearPages()
+{
+    while (QLayoutItem* item = m_pagesLayout->takeAt(0)) {
+        delete item->widget();
+        delete item;
     }
-    catch (const std::exception &e)
-    {
-        QMessageBox::warning(this, QStringLiteral("Ошибка рендеринга"),
-                             QStringLiteral("Не удалось отрендерить страницу %1:\n%2").arg(m_page).arg(QString::fromUtf8(e.what())));
+}
+
+void MainWindow::renderAllPages()
+{
+    clearPages();
+
+    if (!m_doc) {
+        showMessage(tr("Open a PDF…"));
+        return;
+    }
+
+    const int pageCount = m_doc->pageCount();
+    for (int page = 0; page < pageCount; ++page) {
+        try {
+            const QImage image = renderPage(m_ctx, *m_doc, page, 1.5f);
+            auto* label = new QLabel(m_pagesContainer);
+            label->setAlignment(Qt::AlignCenter);
+            label->setPixmap(QPixmap::fromImage(image));
+            m_pagesLayout->addWidget(label);
+        } catch (const std::exception& e) {
+            showMessage(tr("Could not render page %1:\n%2")
+                            .arg(page + 1)
+                            .arg(QString::fromUtf8(e.what())));
+        }
     }
 }

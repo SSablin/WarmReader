@@ -7,6 +7,8 @@
 #include "pdf/fz.h"
 
 class QLabel;
+class QVBoxLayout;
+class QWidget;
 
 class MainWindow : public QMainWindow
 {
@@ -19,12 +21,14 @@ private slots:
     void openFile();
 
 private:
-    QLabel* m_pageLabel = nullptr;
-    int m_page = 0;
+    void showMessage(const QString& text);
+    void clearPages();
+    void renderAllPages();
 
-    void renderCurrentPage();
+    QWidget* m_pagesContainer = nullptr;
+    QVBoxLayout* m_pagesLayout = nullptr;
 
-    // Порядок важен: документ должен быть уничтожен раньше контекста.
+    // Order matters: the document must be destroyed before the context.
     FzContext m_ctx;
     std::optional<FzDocument> m_doc;
 };

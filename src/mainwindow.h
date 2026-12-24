@@ -2,6 +2,10 @@
 
 #include <QMainWindow>
 
+#include <optional>
+
+#include "pdf/fz.h"
+
 class QLabel;
 
 class MainWindow : public QMainWindow
@@ -16,4 +20,8 @@ private slots:
 
 private:
     QLabel* m_pageLabel = nullptr;
+
+    // Порядок важен: документ должен быть уничтожен раньше контекста.
+    FzContext m_ctx;
+    std::optional<FzDocument> m_doc;
 };

@@ -1,8 +1,11 @@
 #include "mainwindow.h"
 
 #include <QAction>
+#include <QFileDialog>
+#include <QFileInfo>
 #include <QKeySequence>
 #include <QLabel>
+#include <QMessageBox>
 #include <QScrollArea>
 #include <QStatusBar>
 #include <QToolBar>
@@ -31,6 +34,30 @@ MainWindow::MainWindow(QWidget* parent)
 
 void MainWindow::openFile()
 {
-    // TODO(милстоун 0): QFileDialog → FzDocument → renderPage → QPixmap.
-    statusBar()->showMessage(QStringLiteral("Открытие PDF пока не реализовано"));
+    const QString path = QFileDialog::getOpenFileName(
+        this,
+        QStringLiteral("Открыть PDF"),
+        QString(),
+        QStringLiteral("PDF (*.pdf);;Все файлы (*)"));
+
+    if (path.isEmpty())
+        return;
+
+    try {
+        std::optional<FzDocument> doc;
+        doc.emplace(m_ctx, path.toStdString());
+        const int pages = doc->pageCount();
+
+        m_doc = std::move(doc);
+
+        const QString name = QFileInfo(path).fileName();
+        setWindowTitle(QStringLiteral("%1 — WarmReader").arg(name));
+        m_pageLabel->setText(QStringLiteral("Файл открыт: %1\nСтраниц: %2").arg(name).arg(pages));
+        statusBar()->showMessage(QStringLiteral("Открыт %1, страниц: %2").arg(name).arg(pages));
+    } catch (const std::exception& e) {
+        QMessageBox::warning(
+            this,
+            QStringLiteral("Ошибка открытия"),
+            QStringLiteral("Не удалось открыть %1:\n%2").arg(path, QString::fromUtf8(e.what())));
+    }
 }

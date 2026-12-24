@@ -38,6 +38,7 @@ public:
     FzDocument& operator=(FzDocument&& other) noexcept;
 
     fz_document* get() const noexcept { return m_doc; }
+    int pageCount();
 
 private:
     fz_context* m_ctx = nullptr;

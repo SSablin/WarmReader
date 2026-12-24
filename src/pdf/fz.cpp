@@ -8,6 +8,8 @@ FzContext::FzContext()
 {
     if (!m_ctx)
         throw std::runtime_error("fz_new_context failed");
+
+    fz_register_document_handlers(m_ctx);
 }
 
 FzContext::~FzContext()
@@ -52,6 +54,18 @@ FzDocument::~FzDocument()
 {
     if (m_doc)
         fz_drop_document(m_ctx, m_doc);
+}
+
+int FzDocument::pageCount()
+{
+    int count = 0;
+    fz_try(m_ctx) {
+        count = fz_count_pages(m_ctx, m_doc);
+    }
+    fz_catch(m_ctx) {
+        throw std::runtime_error(fz_caught_message(m_ctx));
+    }
+    return count;
 }
 
 FzDocument::FzDocument(FzDocument&& other) noexcept

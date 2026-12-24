@@ -29,6 +29,8 @@ if(MUPDF_LIBRARY MATCHES "\\.a$")
         message(FATAL_ERROR "pkg-config --libs --static mupdf failed")
     endif()
     separate_arguments(MUPDF_STATIC_LIBS UNIX_COMMAND "${MUPDF_STATIC_LIBS}")
+    # В mupdf.pc забыт harfbuzz (нужен html-layout.o при fz_register_document_handlers).
+    pkg_check_modules(HARFBUZZ REQUIRED IMPORTED_TARGET harfbuzz)
 endif()
 
 qt_add_executable(warmreader
@@ -53,5 +55,5 @@ target_link_libraries(warmreader PRIVATE
 )
 
 if(MUPDF_LIBRARY MATCHES "\\.a$")
-    target_link_libraries(warmreader PRIVATE ${MUPDF_STATIC_LIBS})
+    target_link_libraries(warmreader PRIVATE ${MUPDF_STATIC_LIBS} PkgConfig::HARFBUZZ)
 endif()

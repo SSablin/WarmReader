@@ -66,3 +66,13 @@ msgstr "Не удалось открыть %1:\n%2"
 msgctxt "MainWindow|"
 msgid "Could not render page %1:\n%2"
 msgstr "Не удалось отрендерить страницу %1:\n%2"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Previous Page"
+msgstr "Предыдущая страница"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Next Page"
+msgstr "Следующая страница"

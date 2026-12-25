@@ -61,3 +61,13 @@ msgstr ""
 msgctxt "MainWindow|"
 msgid "Could not render page %1:\n%2"
 msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Previous Page"
+msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Next Page"
+msgstr ""

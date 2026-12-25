@@ -28,6 +28,8 @@ int main(int argc, char* argv[])
     }
 
     MainWindow window;
+    if (argc > 1)
+        window.openPath(QString::fromLocal8Bit(argv[1]));
     window.show();
 
     return app.exec();

@@ -99,6 +99,14 @@ void MainWindow::openFile()
     if (path.isEmpty())
         return;
 
+    openPath(path);
+}
+
+void MainWindow::openPath(const QString& path)
+{
+    if (path.isEmpty())
+        return;
+
     try {
         std::optional<FzDocument> doc;
         doc.emplace(m_ctx, path.toStdString());

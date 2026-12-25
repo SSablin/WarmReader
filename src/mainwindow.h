@@ -21,6 +21,8 @@ class MainWindow : public QMainWindow
 public:
     explicit MainWindow(QWidget* parent = nullptr);
 
+    void openPath(const QString& path);
+
 protected:
     void resizeEvent(QResizeEvent* event) override;
 

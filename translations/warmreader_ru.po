@@ -76,3 +76,23 @@ msgstr "Предыдущая страница"
 msgctxt "MainWindow|"
 msgid "Next Page"
 msgstr "Следующая страница"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Zoom In"
+msgstr "Увеличить"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Zoom Out"
+msgstr "Уменьшить"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Reset Zoom"
+msgstr "Сбросить масштаб"
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Zoom: %1%"
+msgstr "Масштаб: %1%"

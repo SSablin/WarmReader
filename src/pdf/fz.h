@@ -45,6 +45,25 @@ private:
     fz_document* m_doc = nullptr;
 };
 
+class FzPage
+{
+public:
+    FzPage(FzContext& context, FzDocument& document, int pageNum);
+    ~FzPage();
+
+    FzPage(const FzPage&) = delete;
+    FzPage& operator=(const FzPage&) = delete;
+
+    FzPage(FzPage&& other) noexcept;
+    FzPage& operator=(FzPage&& other) noexcept;
+
+    fz_page* get() const noexcept { return m_page; }
+
+private:
+    fz_context* m_ctx = nullptr;
+    fz_page* m_page = nullptr;
+};
+
 class FzPixmap
 {
 public:

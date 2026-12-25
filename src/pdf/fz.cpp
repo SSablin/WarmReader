@@ -87,6 +87,40 @@ FzDocument &FzDocument::operator=(FzDocument &&other) noexcept
     return *this;
 }
 
+FzPage::FzPage(FzContext &context, FzDocument &document, int pageNum) : m_ctx(context.get())
+{
+    fz_try(m_ctx)
+    {
+        m_page = fz_load_page(m_ctx, document.get(), pageNum);
+    }
+    fz_catch(m_ctx)
+    {
+        throw std::runtime_error(fz_caught_message(m_ctx));
+    }
+}
+
+FzPage::~FzPage()
+{
+    if (m_page)
+        fz_drop_page(m_ctx, m_page);
+}
+
+FzPage::FzPage(FzPage &&other) noexcept : m_ctx(other.m_ctx), m_page(std::exchange(other.m_page, nullptr))
+{
+}
+
+FzPage &FzPage::operator=(FzPage &&other) noexcept
+{
+    if (this != &other)
+    {
+        if (m_page)
+            fz_drop_page(m_ctx, m_page);
+        m_ctx = other.m_ctx;
+        m_page = std::exchange(other.m_page, nullptr);
+    }
+    return *this;
+}
+
 FzPixmap::FzPixmap(FzContext& context, fz_pixmap* pix) noexcept : m_ctx(context.get()), m_pix(pix)
 {
 }

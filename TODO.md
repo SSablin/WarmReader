@@ -13,6 +13,9 @@ Items "what is missing while reading" — pick them up one at a time.
 - [ ] `QSettings`: save/restore `lastFile`, `lastPage`
 - [x] `FzPixmap` RAII wrapper
 
+## Melistone 1
+- [x] Render part of pages. Fox example first 10, and render other, while user scroll throught.
+
 ## Later
 
 - [ ] Warm background / themes

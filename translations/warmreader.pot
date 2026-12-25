@@ -71,3 +71,23 @@ msgstr ""
 msgctxt "MainWindow|"
 msgid "Next Page"
 msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Zoom In"
+msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Zoom Out"
+msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Reset Zoom"
+msgstr ""
+
+#: src/mainwindow.cpp
+msgctxt "MainWindow|"
+msgid "Zoom: %1%"
+msgstr ""

@@ -42,8 +42,8 @@ private:
     void goToPage(int pageIndex);
     void updatePageActions();
     void zoomPage(float zoom);
-    void zoomPageUp();
-    void zoomPageDown();
+    void zoomPageIn();
+    void zoomPageOut();
 
     QAction* m_zoomPageUpAction = nullptr;
     QAction* m_zoomPageDownAction = nullptr;

@@ -65,7 +65,7 @@ MainWindow::MainWindow(QWidget* parent)
     m_zoomPageUpAction = new QAction(tr("Zoom In"), this);
     m_zoomPageUpAction->setShortcut(QKeySequence::ZoomIn);
     m_zoomPageUpAction->setEnabled(false);
-    connect(m_zoomPageUpAction, &QAction::triggered, this, &MainWindow::zoomPageUp);
+    connect(m_zoomPageUpAction, &QAction::triggered, this, &MainWindow::zoomPageIn);
 
     m_zoomResetAction = new QAction(tr("Reset Zoom"), this);
     m_zoomResetAction->setShortcut(QKeySequence(Qt::CTRL, Qt::Key_0));
@@ -75,7 +75,7 @@ MainWindow::MainWindow(QWidget* parent)
     m_zoomPageDownAction = new QAction(tr("Zoom Out"), this);
     m_zoomPageDownAction->setShortcut(QKeySequence::ZoomOut);
     m_zoomPageDownAction->setEnabled(false);
-    connect(m_zoomPageDownAction, &QAction::triggered, this, &MainWindow::zoomPageDown);
+    connect(m_zoomPageDownAction, &QAction::triggered, this, &MainWindow::zoomPageOut);
 
     auto* toolbar = addToolBar(tr("Main"));
     toolbar->addAction(openAction);
@@ -294,12 +294,12 @@ void MainWindow::zoomPage(float zoom)
     statusBar()->showMessage(tr("Zoom: %1%").arg(qRound(m_zoom * 100)));
 }
 
-void MainWindow::zoomPageUp()
+void MainWindow::zoomPageIn()
 {
     zoomPage(m_zoom * kZoomStep);
 }
 
-void MainWindow::zoomPageDown()
+void MainWindow::zoomPageOut()
 {
     zoomPage(m_zoom / kZoomStep);
 }
